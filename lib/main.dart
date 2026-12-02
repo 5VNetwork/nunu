@@ -137,7 +137,7 @@ void main() async {
     }),
   ]);
 
-  final apiClient = XApiClient()..init();
+  final apiClient = XApiClient(pref)..init();
   final httpClient = HttpClient0(
     crts: crt,
     logger: logger,

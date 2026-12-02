@@ -49,7 +49,7 @@
   "subscription": "订阅",
   "edit": "编辑",
   "speedTest": "速度测试",
-  "statusTest": "可用测试",
+  "statusTest": "延迟测试",
   "selfhost": "自建",
   "free": "免费",
   "reconnecting": "重连中",
@@ -1028,5 +1028,7 @@
   "hideRealtimeUsage": "隐藏实时用量",
   "showRealtimeUsage": "显示实时用量",
   "hideDuplicateSessions": "隐藏重复会话",
-  "showDuplicateSessions": "显示重复会话"
+  "showDuplicateSessions": "显示重复会话",
+  "bindToDefaultNic": "绑定默认网卡",
+  "bindToDefaultNicDesc": "将节点测试和 API 流量绑定到默认网络接口。如果遇到节点测试全部失败的问题，请关闭此选项。更改后需重启应用。"
 }

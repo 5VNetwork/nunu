@@ -188,6 +188,16 @@ extension PrefHelperExtension on SharedPreferences {
     setBool('alwaysOn', enable);
   }
 
+  /// Android only: bind API dials to the default NIC.
+  /// Some devices fail node tests when this is enabled; default is true.
+  bool get bindToDefaultNic {
+    return getBool('bindToDefaultNic') ?? true;
+  }
+
+  void setBindToDefaultNic(bool enable) {
+    setBool('bindToDefaultNic', enable);
+  }
+
   bool get startOnBoot {
     return getBool('startOnBoot') ?? false;
   }
@@ -236,6 +246,9 @@ extension PrefHelperExtension on SharedPreferences {
     final value = TunConfig_TUN46Setting.values[setting];
     if (Platform.isAndroid && value == TunConfig_TUN46Setting.DYNAMIC) {
       return TunConfig_TUN46Setting.FOUR_ONLY;
+    }
+    if (Platform.isWindows && value == TunConfig_TUN46Setting.FOUR_ONLY) {
+      return TunConfig_TUN46Setting.DYNAMIC;
     }
     return value;
   }
