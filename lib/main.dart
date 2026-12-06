@@ -11,8 +11,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_common/widgets/dialog.dart';
-import 'package:flutter_common/widgets/progress.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -50,6 +48,7 @@ import 'package:nunu/app/settings/general/general.dart';
 import 'package:nunu/app/settings/open_source_software_notice_screen.dart';
 import 'package:nunu/app/settings/privacy.dart';
 import 'package:nunu/app/settings/setting.dart';
+import 'package:nunu/app/website_update_dialog.dart';
 import 'package:nunu/app/log/log_bloc.dart';
 import 'package:nunu/app/log/log_page.dart';
 import 'package:nunu/features/routing/ui/routing_rules_page.dart';
@@ -240,75 +239,27 @@ void main() async {
                 return exitCurrentApp(ctx.read<XController>());
               },
               autoCheck: true,
-              autoDownload: true,
+              autoDownload: false,
               cacheDir: cacheDirectory,
               downloadUrl: kDebugMode
                   ? 'https://localhost:21451'
                   : 'https://nunu.r2.5vnetwork.com',
               onNewVersionAvailable: (release) {
-                if (rootNavigationKey.currentContext == null) {
+                final ctx = rootNavigationKey.currentContext;
+                if (ctx == null) {
                   return;
                 }
-                showDialog(
-                  context: rootNavigationKey.currentContext!,
-                  barrierDismissible: false,
-                  builder: (context) => HasNewerVersionDialog(
-                    release: release,
-                    setSkipCurrentVersion: () {
-                      rootNavigationKey.currentContext!
-                          .read<AutoUpdateService>()
-                          .setSkipCurrentVersion();
-                    },
-                    updateToRelease: (release) async {
-                      final ctx = rootNavigationKey.currentContext!;
-                      final messenger = ScaffoldMessenger.of(ctx);
-                      final snackBarController = messenger.showSnackBar(
-                        SnackBar(
-                          persist: true,
-                          content: Row(
-                            children: [
-                              Text(
-                                AppLocalizations.of(
-                                  ctx,
-                                )!.downloading(release.version),
-                              ),
-                              const SizedBox(width: 12),
-                              smallCircularProgressIndicator(),
-                            ],
-                          ),
-                        ),
-                      );
-                      try {
-                        await ctx.read<AutoUpdateService>().updateToRelease(
-                          release,
-                        );
-                      } finally {
-                        snackBarController.close();
-                      }
-                    },
-                  ),
+                showWebsiteUpdateDialog(
+                  context: ctx,
+                  release: release,
+                  onSkip: () {
+                    rootNavigationKey.currentContext
+                        ?.read<AutoUpdateService>()
+                        .setSkipVersion(release.version);
+                  },
                 );
               },
-              onDownloadComplete: (downloadedInstaller) {
-                if (rootNavigationKey.currentContext == null) {
-                  return;
-                }
-                showDialog(
-                  context: rootNavigationKey.currentContext!,
-                  barrierDismissible: false,
-                  builder: (context) => InstallNewerVersionDialog(
-                    downloadedInstaller: downloadedInstaller,
-                    setSkipCurrentInstaller: rootNavigationKey.currentContext!
-                        .read<AutoUpdateService>()
-                        .setSkipCurrentVersion,
-                    installLocalInstaller: () {
-                      rootNavigationKey.currentContext!
-                          .read<AutoUpdateService>()
-                          .installLocalInstaller();
-                    },
-                  ),
-                );
-              },
+              onDownloadComplete: (_) {},
             );
             return a;
           },

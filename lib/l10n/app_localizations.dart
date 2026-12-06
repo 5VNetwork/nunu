@@ -2209,6 +2209,12 @@ abstract class AppLocalizations {
   /// **'Are you sure you want to delete your account? This action cannot be undone. This email will not be used to login again.'**
   String get deleteAccountConfirm;
 
+  /// No description provided for @deleteAccountTypeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type delete to confirm'**
+  String get deleteAccountTypeConfirm;
+
   /// No description provided for @domainSetDescription.
   ///
   /// In en, this message translates to:
@@ -2556,6 +2562,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip this version'**
   String get skipThisVersion;
+
+  /// No description provided for @hasNewerVersionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New version {version} available'**
+  String hasNewerVersionTitle(String version);
+
+  /// No description provided for @goToWebsiteToDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to website to download'**
+  String get goToWebsiteToDownload;
+
+  /// No description provided for @newVersionWebsiteDownloadNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Download pages may show redirects and popup ads. All popups on the website are ads. Please be cautious when visiting the ad page, do not send SMS or enter sensitive information arbitrarily.'**
+  String get newVersionWebsiteDownloadNotice;
 
   /// No description provided for @install.
   ///

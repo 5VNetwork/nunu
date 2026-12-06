@@ -1187,6 +1187,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountConfirm => 'Are you sure you want to delete your account? This action cannot be undone. This email will not be used to login again.';
 
   @override
+  String get deleteAccountTypeConfirm => 'Type delete to confirm';
+
+  @override
   String get domainSetDescription => 'The following domain set uses proxy DNS server (default 8.8.8.8 and 1.1.1.1) to resolve, other domains use direct DNS server (default is dns servers of your primary physical nic, or 223.5.5.5 and 114.114.114.114 if the former cannot be known) to resolve';
 
   @override
@@ -1369,6 +1372,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skipThisVersion => 'Skip this version';
+
+  @override
+  String hasNewerVersionTitle(String version) {
+    return 'New version $version available';
+  }
+
+  @override
+  String get goToWebsiteToDownload => 'Go to website to download';
+
+  @override
+  String get newVersionWebsiteDownloadNotice => 'Download pages may show redirects and popup ads. All popups on the website are ads. Please be cautious when visiting the ad page, do not send SMS or enter sensitive information arbitrarily.';
 
   @override
   String get install => 'Install';

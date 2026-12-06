@@ -1137,6 +1137,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteAccountConfirm => '确定要删除账户吗？此操作无法撤销。此邮箱将无法再次用于登录。';
 
   @override
+  String get deleteAccountTypeConfirm => '输入 delete 以确认';
+
+  @override
   String get domainSetDescription => '以下域名集合使用代理DNS服务器（默认为8.8.8.8和1.1.1.1）解析，其余域名使用直连DNS服务器（默认是物理网卡的DNS服务器，或223.5.5.5和114.114.114.114如果物理网卡的DNS服务器无法获取到）解析';
 
   @override
@@ -1319,6 +1322,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get skipThisVersion => '跳过此版本';
+
+  @override
+  String hasNewerVersionTitle(String version) {
+    return '有新版本 $version 可用';
+  }
+
+  @override
+  String get goToWebsiteToDownload => '前往官网下载';
+
+  @override
+  String get newVersionWebsiteDownloadNotice => '需注意，下载页面可能会出现跳转和弹窗广告。您在网站遇到的所有弹窗均为广告。当前往广告页面是，请保持警惕，不要随意发送短信、输入敏感信息等';
 
   @override
   String get install => '安装';

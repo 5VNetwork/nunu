@@ -481,6 +481,7 @@
   "deleteFailed": "删除失败",
   "deleteAccount": "删除账户",
   "deleteAccountConfirm": "确定要删除账户吗？此操作无法撤销。此邮箱将无法再次用于登录。",
+  "deleteAccountTypeConfirm": "输入 delete 以确认",
   "domainSetDescription": "以下域名集合使用代理DNS服务器（默认为8.8.8.8和1.1.1.1）解析，其余域名使用直连DNS服务器（默认是物理网卡的DNS服务器，或223.5.5.5和114.114.114.114如果物理网卡的DNS服务器无法获取到）解析",
   "routerRuleDescription": "对于每一个连接，规则由上到下依次进行匹配，一旦匹配成功，后面的规则不会在被考虑。如果没有匹配到规则，此连接将会失败",
   "matchAll": "匹配所有",
@@ -575,6 +576,16 @@
     }
   },
   "skipThisVersion": "跳过此版本",
+  "hasNewerVersionTitle": "有新版本 {version} 可用",
+  "@hasNewerVersionTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "goToWebsiteToDownload": "前往官网下载",
+  "newVersionWebsiteDownloadNotice": "需注意，下载页面可能会出现跳转和弹窗广告。您在网站遇到的所有弹窗均为广告。当前往广告页面是，请保持警惕，不要随意发送短信、输入敏感信息等",
   "install": "安装",
   "later": "暂时不安装",
   "autoUpdateDescription": "自动下载新版本安装包并在完成后提示您进行安装",

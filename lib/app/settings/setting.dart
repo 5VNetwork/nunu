@@ -23,6 +23,7 @@ import 'package:nunu/app/settings/account.dart';
 import 'package:nunu/app/settings/contact.dart';
 import 'package:nunu/app/settings/open_source_software_notice_screen.dart';
 import 'package:nunu/app/settings/privacy.dart';
+import 'package:nunu/app/website_update_dialog.dart';
 import 'package:nunu/auth/auth_bloc.dart';
 import 'package:nunu/auth/user.dart';
 import 'package:nunu/main.dart';
@@ -765,8 +766,6 @@ class CheckUpdateButton extends StatefulWidget {
 
 class _CheckUpdateButtonState extends State<CheckUpdateButton> {
   bool _checkingUpdate = false;
-  bool _downloadingUpdate = false;
-  String? _version;
 
   @override
   Widget build(BuildContext context) {
@@ -778,13 +777,17 @@ class _CheckUpdateButtonState extends State<CheckUpdateButton> {
         try {
           final autoUpdateService = context.read<AutoUpdateService>();
           final release = await autoUpdateService.getLatestRelease();
+          if (!context.mounted) {
+            return;
+          }
           if (release != null) {
-            setState(() {
-              _checkingUpdate = false;
-              _downloadingUpdate = true;
-              _version = release.version;
-            });
-            await autoUpdateService.updateToRelease(release);
+            await showWebsiteUpdateDialog(
+              context: context,
+              release: release,
+              onSkip: () {
+                autoUpdateService.setSkipVersion(release.version);
+              },
+            );
           } else {
             snack(AppLocalizations.of(context)!.noNewVersion);
           }
@@ -792,20 +795,16 @@ class _CheckUpdateButtonState extends State<CheckUpdateButton> {
           logger.e('Error checking update', error: e, stackTrace: stackTrace);
           snack(e.toString());
         } finally {
-          setState(() {
-            _downloadingUpdate = false;
-            _checkingUpdate = false;
-            _version = null;
-          });
+          if (mounted) {
+            setState(() {
+              _checkingUpdate = false;
+            });
+          }
         }
       },
       child: _checkingUpdate
           ? smallCircularProgressIndicator()
-          : Text(
-              _downloadingUpdate
-                  ? AppLocalizations.of(context)!.downloading(_version ?? '')
-                  : AppLocalizations.of(context)!.checkUpdate,
-            ),
+          : Text(AppLocalizations.of(context)!.checkUpdate),
     );
   }
 }

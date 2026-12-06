@@ -1187,6 +1187,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteAccountConfirm => 'Вы уверены, что хотите удалить свою учётную запись? Это действие не может быть отменено.';
 
   @override
+  String get deleteAccountTypeConfirm => 'Введите delete для подтверждения';
+
+  @override
   String get domainSetDescription => 'Следующий набор доменов использует прокси-DNS-сервер (по умолчанию 8.8.8.8 и 1.1.1.1) для разрешения, другие домены используют прямой DNS-сервер (по умолчанию это DNS-серверы вашей основной физической сетевой карты или 223.5.5.5 и 114.114.114.114, если первый неизвестен) для разрешения';
 
   @override
@@ -1369,6 +1372,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get skipThisVersion => 'Пропустить эту версию';
+
+  @override
+  String hasNewerVersionTitle(String version) {
+    return 'Доступна новая версия $version';
+  }
+
+  @override
+  String get goToWebsiteToDownload => 'Перейти на сайт для загрузки';
+
+  @override
+  String get newVersionWebsiteDownloadNotice => 'Пожалуйста, скачайте обновление с нашего сайта. На страницах загрузки могут быть переадресации и всплывающая реклама — закройте их и продолжите, чтобы получить официальный установщик. Эта реклама исходит от сайтов загрузки, а не от Nunu.';
 
   @override
   String get install => 'Установить';

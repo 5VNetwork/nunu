@@ -5,7 +5,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_common/util/github.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nunu/app/website_update_dialog.dart';
 import 'package:nunu/utils/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -432,10 +434,7 @@ class _HomeBody extends StatelessWidget {
                         width: 1.5,
                       ),
                     ),
-                    child: const SizedBox(
-                      height: 150,
-                      child: BannerAdWidget(),
-                    ),
+                    child: const SizedBox(height: 150, child: BannerAdWidget()),
                   )
                 : my.BannerAdWidget(),
           ),

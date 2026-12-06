@@ -19,6 +19,107 @@ import 'package:nunu/widgets/pro_icon.dart';
 import 'package:flutter_common/auth/auth_provider.dart';
 import 'package:flutter_common/auth/sign_in_page.dart';
 
+class _DeleteAccountDialog extends StatefulWidget {
+  const _DeleteAccountDialog();
+
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  static const _confirmWord = 'delete';
+
+  final _confirmController = TextEditingController();
+  bool _isDeleting = false;
+
+  bool get _canDelete =>
+      _confirmController.text.trim() == _confirmWord && !_isDeleting;
+
+  @override
+  void dispose() {
+    _confirmController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _delete() async {
+    if (!_canDelete) return;
+
+    setState(() => _isDeleting = true);
+
+    try {
+      await context.read<AuthProvider>().deleteAccount();
+      if (mounted) {
+        Navigator.pop(context);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.toString()),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isDeleting = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AlertDialog(
+      title: Text(l10n.deleteAccount),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.deleteAccountConfirm),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _confirmController,
+            enabled: !_isDeleting,
+            autofocus: true,
+            decoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              labelText: l10n.deleteAccountTypeConfirm,
+            ),
+            onChanged: (_) => setState(() {}),
+            onSubmitted: (_) {
+              if (_canDelete) _delete();
+            },
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: _isDeleting ? null : () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Theme.of(context).colorScheme.error,
+            foregroundColor: Theme.of(context).colorScheme.onError,
+          ),
+          onPressed: _canDelete ? _delete : null,
+          child: _isDeleting
+              ? SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                )
+              : Text(l10n.delete),
+        ),
+      ],
+    );
+  }
+}
+
 class AccountPage extends StatefulWidget {
   const AccountPage({super.key, this.showAppBar = true});
   final bool showAppBar;
@@ -93,123 +194,25 @@ class _AccountPageState extends State<AccountPage> {
                       // ),
                       // const Gap(10),
                       // app store build only
-                      if (appleStoreBuild)
-                        ElevatedButton(
-                          onPressed: () {
-                            showDialog(
-                              context: context,
-                              barrierDismissible: false,
-                              builder: (context) {
-                                var isDeleting = false;
-                                return StatefulBuilder(
-                                  builder: (context, setDialogState) =>
-                                      AlertDialog(
-                                        title: Text(
-                                          AppLocalizations.of(
-                                            context,
-                                          )!.deleteAccount,
-                                        ),
-                                        content: Text(
-                                          AppLocalizations.of(
-                                            context,
-                                          )!.deleteAccountConfirm,
-                                        ),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: isDeleting
-                                                ? null
-                                                : () => Navigator.pop(context),
-                                            child: Text(
-                                              AppLocalizations.of(
-                                                context,
-                                              )!.cancel,
-                                            ),
-                                          ),
-                                          ElevatedButton(
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor: Theme.of(
-                                                context,
-                                              ).colorScheme.error,
-                                              foregroundColor: Theme.of(
-                                                context,
-                                              ).colorScheme.onError,
-                                            ),
-                                            onPressed: isDeleting
-                                                ? null
-                                                : () async {
-                                                    setDialogState(() {
-                                                      isDeleting = true;
-                                                    });
-
-                                                    try {
-                                                      await context
-                                                          .read<AuthProvider>()
-                                                          .deleteAccount();
-                                                      if (context.mounted) {
-                                                        Navigator.pop(context);
-                                                      }
-                                                    } catch (e) {
-                                                      if (context.mounted) {
-                                                        ScaffoldMessenger.of(
-                                                          context,
-                                                        ).showSnackBar(
-                                                          SnackBar(
-                                                            content: Text(
-                                                              e.toString(),
-                                                            ),
-                                                            backgroundColor:
-                                                                Theme.of(
-                                                                      context,
-                                                                    )
-                                                                    .colorScheme
-                                                                    .error,
-                                                          ),
-                                                        );
-                                                      }
-                                                    } finally {
-                                                      if (context.mounted) {
-                                                        setDialogState(() {
-                                                          isDeleting = false;
-                                                        });
-                                                      }
-                                                    }
-                                                  },
-                                            child: isDeleting
-                                                ? SizedBox(
-                                                    width: 18,
-                                                    height: 18,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                          strokeWidth: 2,
-                                                          color: Theme.of(
-                                                            context,
-                                                          ).colorScheme.error,
-                                                        ),
-                                                  )
-                                                : Text(
-                                                    AppLocalizations.of(
-                                                      context,
-                                                    )!.delete,
-                                                  ),
-                                          ),
-                                        ],
-                                      ),
-                                );
-                              },
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Theme.of(
-                              context,
-                            ).colorScheme.error,
-                            foregroundColor: Theme.of(
-                              context,
-                            ).colorScheme.onError,
-                          ),
-                          child: Text(
-                            AppLocalizations.of(context)!.deleteAccount,
-                          ),
+                      ElevatedButton(
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            barrierDismissible: false,
+                            builder: (dialogContext) =>
+                                const _DeleteAccountDialog(),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Theme.of(context).colorScheme.error,
+                          foregroundColor: Theme.of(
+                            context,
+                          ).colorScheme.onError,
                         ),
+                        child: Text(
+                          AppLocalizations.of(context)!.deleteAccount,
+                        ),
+                      ),
                     ],
                   ),
                 ),
