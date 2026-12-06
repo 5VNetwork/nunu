@@ -1187,7 +1187,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteAccountConfirm => 'Вы уверены, что хотите удалить свою учётную запись? Это действие не может быть отменено.';
 
   @override
-  String get deleteAccountTypeConfirm => 'Введите delete для подтверждения';
+  String get deleteAccountConfirmWord => 'удалить';
+
+  @override
+  String deleteAccountTypeConfirm(String word) {
+    return 'Введите $word для подтверждения';
+  }
 
   @override
   String get domainSetDescription => 'Следующий набор доменов использует прокси-DNS-сервер (по умолчанию 8.8.8.8 и 1.1.1.1) для разрешения, другие домены используют прямой DNS-сервер (по умолчанию это DNS-серверы вашей основной физической сетевой карты или 223.5.5.5 и 114.114.114.114, если первый неизвестен) для разрешения';

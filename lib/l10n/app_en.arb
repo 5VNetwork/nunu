@@ -472,7 +472,15 @@
   "deleteFailed": "Delete failed",
   "deleteAccount": "Delete Account",
   "deleteAccountConfirm": "Are you sure you want to delete your account? This action cannot be undone. This email will not be used to login again.",
-  "deleteAccountTypeConfirm": "Type delete to confirm",
+  "deleteAccountConfirmWord": "delete",
+  "deleteAccountTypeConfirm": "Type {word} to confirm",
+  "@deleteAccountTypeConfirm": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "domainSetDescription": "The following domain set uses proxy DNS server (default 8.8.8.8 and 1.1.1.1) to resolve, other domains use direct DNS server (default is dns servers of your primary physical nic, or 223.5.5.5 and 114.114.114.114 if the former cannot be known) to resolve",
   "routerRuleDescription": "For each connection, rules are matched one by one from top to bottom, if a rule matches, the following rules will not be considered. If no rule matches, the connection will abort.",
   "dstIpSet": "Destination IP Set",

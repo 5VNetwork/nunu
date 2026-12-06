@@ -27,10 +27,11 @@ class _DeleteAccountDialog extends StatefulWidget {
 }
 
 class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
-  static const _confirmWord = 'delete';
-
   final _confirmController = TextEditingController();
   bool _isDeleting = false;
+
+  String get _confirmWord =>
+      AppLocalizations.of(context)!.deleteAccountConfirmWord;
 
   bool get _canDelete =>
       _confirmController.text.trim() == _confirmWord && !_isDeleting;
@@ -70,6 +71,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final confirmWord = l10n.deleteAccountConfirmWord;
     return AlertDialog(
       title: Text(l10n.deleteAccount),
       content: Column(
@@ -84,7 +86,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
             autofocus: true,
             decoration: InputDecoration(
               border: const OutlineInputBorder(),
-              labelText: l10n.deleteAccountTypeConfirm,
+              labelText: l10n.deleteAccountTypeConfirm(confirmWord),
             ),
             onChanged: (_) => setState(() {}),
             onSubmitted: (_) {

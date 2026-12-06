@@ -1187,7 +1187,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountConfirm => 'Are you sure you want to delete your account? This action cannot be undone. This email will not be used to login again.';
 
   @override
-  String get deleteAccountTypeConfirm => 'Type delete to confirm';
+  String get deleteAccountConfirmWord => 'delete';
+
+  @override
+  String deleteAccountTypeConfirm(String word) {
+    return 'Type $word to confirm';
+  }
 
   @override
   String get domainSetDescription => 'The following domain set uses proxy DNS server (default 8.8.8.8 and 1.1.1.1) to resolve, other domains use direct DNS server (default is dns servers of your primary physical nic, or 223.5.5.5 and 114.114.114.114 if the former cannot be known) to resolve';

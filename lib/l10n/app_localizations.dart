@@ -2209,11 +2209,17 @@ abstract class AppLocalizations {
   /// **'Are you sure you want to delete your account? This action cannot be undone. This email will not be used to login again.'**
   String get deleteAccountConfirm;
 
+  /// No description provided for @deleteAccountConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'delete'**
+  String get deleteAccountConfirmWord;
+
   /// No description provided for @deleteAccountTypeConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Type delete to confirm'**
-  String get deleteAccountTypeConfirm;
+  /// **'Type {word} to confirm'**
+  String deleteAccountTypeConfirm(String word);
 
   /// No description provided for @domainSetDescription.
   ///
