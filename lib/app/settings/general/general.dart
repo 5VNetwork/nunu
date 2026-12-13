@@ -52,18 +52,18 @@ class GeneralSettingPage extends StatelessWidget {
               ),
               child: Tun46Setting(),
             ),
-            if (Platform.isAndroid) ...[
-              const Divider(),
-              const Padding(
-                padding: EdgeInsets.only(
-                  top: 10,
-                  bottom: 10,
-                  left: 16,
-                  right: 16,
-                ),
-                child: BindToDefaultNicSetting(),
-              ),
-            ],
+            // if (Platform.isAndroid) ...[
+            //   const Divider(),
+            //   const Padding(
+            //     padding: EdgeInsets.only(
+            //       top: 10,
+            //       bottom: 10,
+            //       left: 16,
+            //       right: 16,
+            //     ),
+            //     child: BindToDefaultNicSetting(),
+            //   ),
+            // ],
           ],
         ),
       ),
@@ -351,58 +351,58 @@ class _ThemeModeSettingState extends State<ThemeModeSetting> {
 //   }
 // }
 
-class BindToDefaultNicSetting extends StatefulWidget {
-  const BindToDefaultNicSetting({super.key});
+// class BindToDefaultNicSetting extends StatefulWidget {
+//   const BindToDefaultNicSetting({super.key});
 
-  @override
-  State<BindToDefaultNicSetting> createState() =>
-      _BindToDefaultNicSettingState();
-}
+//   @override
+//   State<BindToDefaultNicSetting> createState() =>
+//       _BindToDefaultNicSettingState();
+// }
 
-class _BindToDefaultNicSettingState extends State<BindToDefaultNicSetting> {
-  bool _bindToDefaultNic = true;
+// class _BindToDefaultNicSettingState extends State<BindToDefaultNicSetting> {
+//   bool _bindToDefaultNic = true;
 
-  @override
-  void initState() {
-    super.initState();
-    _bindToDefaultNic = context.read<SharedPreferences>().bindToDefaultNic;
-  }
+//   @override
+//   void initState() {
+//     super.initState();
+//     _bindToDefaultNic = context.read<SharedPreferences>().bindToDefaultNic;
+//   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                AppLocalizations.of(context)!.bindToDefaultNic,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            ),
-            Switch(
-              value: _bindToDefaultNic,
-              onChanged: (value) {
-                context.read<SharedPreferences>().setBindToDefaultNic(value);
-                setState(() {
-                  _bindToDefaultNic = value;
-                });
-              },
-            ),
-          ],
-        ),
-        const Gap(10),
-        Text(
-          AppLocalizations.of(context)!.bindToDefaultNicDesc,
-          style: Theme.of(context).textTheme.bodySmall!.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ],
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Column(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         Row(
+//           children: [
+//             Expanded(
+//               child: Text(
+//                 AppLocalizations.of(context)!.bindToDefaultNic,
+//                 style: Theme.of(context).textTheme.bodyLarge,
+//               ),
+//             ),
+//             Switch(
+//               value: _bindToDefaultNic,
+//               onChanged: (value) {
+//                 context.read<SharedPreferences>().setBindToDefaultNic(value);
+//                 setState(() {
+//                   _bindToDefaultNic = value;
+//                 });
+//               },
+//             ),
+//           ],
+//         ),
+//         const Gap(10),
+//         Text(
+//           AppLocalizations.of(context)!.bindToDefaultNicDesc,
+//           style: Theme.of(context).textTheme.bodySmall!.copyWith(
+//             color: Theme.of(context).colorScheme.onSurfaceVariant,
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+// }
 
 class AlwaysOnSetting extends StatefulWidget {
   const AlwaysOnSetting({super.key});
