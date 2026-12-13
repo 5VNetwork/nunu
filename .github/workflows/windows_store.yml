@@ -25,6 +25,16 @@ jobs:
           cd ..
           git clone https://${GH_TOKEN}@github.com/5VNetwork/nunu-plugin.git nunu-plugin
           git clone https://github.com/5VNetwork/flutter_common.git flutter_common
+          
+      # windows runner image no longer ships unzip in Git Bash; flutter-action
+      # and the fonts step both need it.
+      - name: Install unzip
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            choco install unzip -y --no-progress
+          fi
+          unzip -v | head -n 1
 
       - name: create files
         run: |
