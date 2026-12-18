@@ -247,12 +247,68 @@ extension PrefHelperExtension on SharedPreferences {
     setInt('tun46Setting', setting.value);
   }
 
+  bool get tunRejectIpv6 {
+    return getBool('tunRejectIpv6') ?? true;
+  }
+
+  void setTunRejectIpv6(bool enable) {
+    setBool('tunRejectIpv6', enable);
+  }
+
+  bool get ipv6UseDomain {
+    return getBool('ipv6UseDomain') ?? true;
+  }
+
+  void setIpv6UseDomain(bool enable) {
+    setBool('ipv6UseDomain', enable);
+  }
+
+  bool get emptyAaaaWithoutIpv6 {
+    return getBool('emptyAaaaWithoutIpv6') ?? false;
+  }
+
+  void setEmptyAaaaWithoutIpv6(bool enable) {
+    setBool('emptyAaaaWithoutIpv6', enable);
+  }
+
   bool get fakeDns {
     return getBool('fakeDns') ?? true;
   }
 
   void setFakeDns(bool enable) {
     setBool('fakeDns', enable);
+  }
+
+  /// If true, FakeDNS answers A/AAAA queries of all domains, not only the
+  /// domains that go proxy. Takes effect on next config build.
+  bool get fakeDnsAllDomains {
+    return getBool('fakeDnsAllDomains') ?? true;
+  }
+
+  void setFakeDnsAllDomains(bool enable) {
+    setBool('fakeDnsAllDomains', enable);
+  }
+
+  /// If true, all dns queries (port 53) entering the tun are hijacked by the
+  /// dns handler. Otherwise only queries sent to the tun's default dns
+  /// servers are hijacked. Takes effect on next config build.
+  bool get hijackAllDns {
+    return getBool('hijackAllDns') ?? true;
+  }
+
+  void setHijackAllDns(bool enable) {
+    setBool('hijackAllDns', enable);
+  }
+
+  /// If true, a direct (freedom) dial to an ip that has not succeeded after
+  /// 3 seconds also dials the sniffed domain and uses whichever connects
+  /// first. Takes effect on next config build.
+  bool get directFallback {
+    return getBool('directFallback') ?? true;
+  }
+
+  void setDirectFallback(bool enable) {
+    setBool('directFallback', enable);
   }
 
   bool get enableLog {

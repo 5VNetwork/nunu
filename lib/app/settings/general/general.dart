@@ -52,6 +52,66 @@ class GeneralSettingPage extends StatelessWidget {
               ),
               child: Tun46Setting(),
             ),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.only(
+                top: 10,
+                bottom: 10,
+                left: 16,
+                right: 16,
+              ),
+              child: TunRejectIpv6Setting(),
+            ),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.only(
+                top: 10,
+                bottom: 10,
+                left: 16,
+                right: 16,
+              ),
+              child: Ipv6UseDomainSetting(),
+            ),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.only(
+                top: 10,
+                bottom: 10,
+                left: 16,
+                right: 16,
+              ),
+              child: EmptyAaaaWithoutIpv6Setting(),
+            ),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.only(
+                top: 10,
+                bottom: 10,
+                left: 16,
+                right: 16,
+              ),
+              child: FakeDnsAllDomainsSetting(),
+            ),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.only(
+                top: 10,
+                bottom: 10,
+                left: 16,
+                right: 16,
+              ),
+              child: HijackAllDnsSetting(),
+            ),
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.only(
+                top: 10,
+                bottom: 10,
+                left: 16,
+                right: 16,
+              ),
+              child: DirectFallbackSetting(),
+            ),
             // if (Platform.isAndroid) ...[
             //   const Divider(),
             //   const Padding(
@@ -446,6 +506,356 @@ class _AlwaysOnSettingState extends State<AlwaysOnSetting> {
         const Gap(10),
         Text(
           AppLocalizations.of(context)!.alwaysOnDesc,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class TunRejectIpv6Setting extends StatefulWidget {
+  const TunRejectIpv6Setting({super.key});
+
+  @override
+  State<TunRejectIpv6Setting> createState() => _TunRejectIpv6SettingState();
+}
+
+class _TunRejectIpv6SettingState extends State<TunRejectIpv6Setting> {
+  late bool _enabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = context.read<SharedPreferences>().tunRejectIpv6;
+  }
+
+  Future<void> _onChanged(bool value) async {
+    if (value == _enabled) return;
+    setState(() => _enabled = value);
+    context.read<SharedPreferences>().setTunRejectIpv6(value);
+    final xController = context.read<XController>();
+    try {
+      await xController.restart();
+    } catch (e) {
+      logger.e('setTunRejectIpv6 error', error: e);
+      await xController.stop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.tunRejectIpv6,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+            Switch(value: _enabled, onChanged: _onChanged),
+          ],
+        ),
+        const Gap(10),
+        Text(
+          l10n.tunRejectIpv6Desc,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class EmptyAaaaWithoutIpv6Setting extends StatefulWidget {
+  const EmptyAaaaWithoutIpv6Setting({super.key});
+
+  @override
+  State<EmptyAaaaWithoutIpv6Setting> createState() =>
+      _EmptyAaaaWithoutIpv6SettingState();
+}
+
+class _EmptyAaaaWithoutIpv6SettingState
+    extends State<EmptyAaaaWithoutIpv6Setting> {
+  late bool _enabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = context.read<SharedPreferences>().emptyAaaaWithoutIpv6;
+  }
+
+  Future<void> _onChanged(bool value) async {
+    if (value == _enabled) return;
+    setState(() => _enabled = value);
+    context.read<SharedPreferences>().setEmptyAaaaWithoutIpv6(value);
+    final xController = context.read<XController>();
+    try {
+      await xController.restart();
+    } catch (e) {
+      logger.e('setEmptyAaaaWithoutIpv6 error', error: e);
+      await xController.stop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.emptyAaaaWithoutIpv6,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+            Switch(value: _enabled, onChanged: _onChanged),
+          ],
+        ),
+        const Gap(10),
+        Text(
+          l10n.emptyAaaaWithoutIpv6Desc,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class Ipv6UseDomainSetting extends StatefulWidget {
+  const Ipv6UseDomainSetting({super.key});
+
+  @override
+  State<Ipv6UseDomainSetting> createState() => _Ipv6UseDomainSettingState();
+}
+
+class _Ipv6UseDomainSettingState extends State<Ipv6UseDomainSetting> {
+  late bool _enabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = context.read<SharedPreferences>().ipv6UseDomain;
+  }
+
+  Future<void> _onChanged(bool value) async {
+    if (value == _enabled) return;
+    setState(() => _enabled = value);
+    context.read<SharedPreferences>().setIpv6UseDomain(value);
+    final xController = context.read<XController>();
+    try {
+      await xController.restart();
+    } catch (e) {
+      logger.e('setIpv6UseDomain error', error: e);
+      await xController.stop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.ipv6UseDomain,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+            Switch(value: _enabled, onChanged: _onChanged),
+          ],
+        ),
+        const Gap(10),
+        Text(
+          l10n.ipv6UseDomainDesc,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class FakeDnsAllDomainsSetting extends StatefulWidget {
+  const FakeDnsAllDomainsSetting({super.key});
+
+  @override
+  State<FakeDnsAllDomainsSetting> createState() => _FakeDnsAllDomainsSettingState();
+}
+
+class _FakeDnsAllDomainsSettingState extends State<FakeDnsAllDomainsSetting> {
+  late bool _enabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = context.read<SharedPreferences>().fakeDnsAllDomains;
+  }
+
+  Future<void> _onChanged(bool value) async {
+    if (value == _enabled) return;
+    setState(() => _enabled = value);
+    context.read<SharedPreferences>().setFakeDnsAllDomains(value);
+    final xController = context.read<XController>();
+    try {
+      await xController.restart();
+    } catch (e) {
+      logger.e('setFakeDnsAllDomains error', error: e);
+      await xController.stop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.fakeDnsAllDomains,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+            Switch(value: _enabled, onChanged: _onChanged),
+          ],
+        ),
+        const Gap(10),
+        Text(
+          l10n.fakeDnsAllDomainsDesc,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class HijackAllDnsSetting extends StatefulWidget {
+  const HijackAllDnsSetting({super.key});
+
+  @override
+  State<HijackAllDnsSetting> createState() => _HijackAllDnsSettingState();
+}
+
+class _HijackAllDnsSettingState extends State<HijackAllDnsSetting> {
+  late bool _enabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = context.read<SharedPreferences>().hijackAllDns;
+  }
+
+  Future<void> _onChanged(bool value) async {
+    if (value == _enabled) return;
+    setState(() => _enabled = value);
+    context.read<SharedPreferences>().setHijackAllDns(value);
+    final xController = context.read<XController>();
+    try {
+      await xController.restart();
+    } catch (e) {
+      logger.e('setHijackAllDns error', error: e);
+      await xController.stop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.hijackAllDns,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+            Switch(value: _enabled, onChanged: _onChanged),
+          ],
+        ),
+        const Gap(10),
+        Text(
+          l10n.hijackAllDnsDesc,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class DirectFallbackSetting extends StatefulWidget {
+  const DirectFallbackSetting({super.key});
+
+  @override
+  State<DirectFallbackSetting> createState() => _DirectFallbackSettingState();
+}
+
+class _DirectFallbackSettingState extends State<DirectFallbackSetting> {
+  late bool _enabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = context.read<SharedPreferences>().directFallback;
+  }
+
+  Future<void> _onChanged(bool value) async {
+    if (value == _enabled) return;
+    setState(() => _enabled = value);
+    context.read<SharedPreferences>().setDirectFallback(value);
+    final xController = context.read<XController>();
+    try {
+      await xController.restart();
+    } catch (e) {
+      logger.e('setDirectFallback error', error: e);
+      await xController.stop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.directFallback,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+            Switch(value: _enabled, onChanged: _onChanged),
+          ],
+        ),
+        const Gap(10),
+        Text(
+          l10n.directFallbackDesc,
           style: Theme.of(context).textTheme.bodySmall!.copyWith(
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),

@@ -1361,6 +1361,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dependsOnDefaultNicDesc => 'If the default physical NIC supports IPv6, then the TUN NIC will also support IPv6, otherwise IPv6 is not supported';
 
   @override
+  String get tunRejectIpv6 => 'Fast IPv6 Fallback';
+
+  @override
+  String get tunRejectIpv6Desc => 'Pick a node based on source apps and destination IP, when the picked node does not support IPv6, reject IPv6 connections immediately so apps fall back to IPv4 quickly';
+
+  @override
+  String get ipv6UseDomain => 'Connect IPv6 by Domain';
+
+  @override
+  String get ipv6UseDomainDesc => 'When the selected node does not support IPv6, connect to IPv6 destinations using their sniffed domain name instead of the IPv6 address';
+
+  @override
+  String get emptyAaaaWithoutIpv6 => 'Empty IPv6 DNS Answers';
+
+  @override
+  String get emptyAaaaWithoutIpv6Desc => 'For an AAAA query, pick a node based on domain, if the picked node does not support IPv6, answer the AAAA DNS query with an empty result so apps use IPv4 right away';
+
+  @override
+  String get fakeDnsAllDomains => 'FakeDNS for All Domains';
+
+  @override
+  String get fakeDnsAllDomainsDesc => 'Use FakeDNS for all domains, not only the ones that go through proxy. Reconnects the VPN';
+
+  @override
+  String get hijackAllDns => 'Hijack All DNS Queries';
+
+  @override
+  String get hijackAllDnsDesc => 'Handle all DNS queries, not only the ones sent to the default DNS servers of the network interface. Reconnects the VPN';
+
+  @override
+  String get directFallback => 'Direct Connection Fallback';
+
+  @override
+  String get directFallbackDesc => 'When a direct connection to an IP has not connected after 3 seconds, also connect to its domain and use whichever connects first. Reconnects the VPN';
+
+  @override
   String failedToCreateAllFirstLaunch(String value) {
     return 'Failed to create database tables: $value';
   }

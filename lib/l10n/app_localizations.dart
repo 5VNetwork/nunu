@@ -2545,6 +2545,78 @@ abstract class AppLocalizations {
   /// **'If the default physical NIC supports IPv6, then the TUN NIC will also support IPv6, otherwise IPv6 is not supported'**
   String get dependsOnDefaultNicDesc;
 
+  /// No description provided for @tunRejectIpv6.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast IPv6 Fallback'**
+  String get tunRejectIpv6;
+
+  /// No description provided for @tunRejectIpv6Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a node based on source apps and destination IP, when the picked node does not support IPv6, reject IPv6 connections immediately so apps fall back to IPv4 quickly'**
+  String get tunRejectIpv6Desc;
+
+  /// No description provided for @ipv6UseDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect IPv6 by Domain'**
+  String get ipv6UseDomain;
+
+  /// No description provided for @ipv6UseDomainDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When the selected node does not support IPv6, connect to IPv6 destinations using their sniffed domain name instead of the IPv6 address'**
+  String get ipv6UseDomainDesc;
+
+  /// No description provided for @emptyAaaaWithoutIpv6.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty IPv6 DNS Answers'**
+  String get emptyAaaaWithoutIpv6;
+
+  /// No description provided for @emptyAaaaWithoutIpv6Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'For an AAAA query, pick a node based on domain, if the picked node does not support IPv6, answer the AAAA DNS query with an empty result so apps use IPv4 right away'**
+  String get emptyAaaaWithoutIpv6Desc;
+
+  /// No description provided for @fakeDnsAllDomains.
+  ///
+  /// In en, this message translates to:
+  /// **'FakeDNS for All Domains'**
+  String get fakeDnsAllDomains;
+
+  /// No description provided for @fakeDnsAllDomainsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use FakeDNS for all domains, not only the ones that go through proxy. Reconnects the VPN'**
+  String get fakeDnsAllDomainsDesc;
+
+  /// No description provided for @hijackAllDns.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijack All DNS Queries'**
+  String get hijackAllDns;
+
+  /// No description provided for @hijackAllDnsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Handle all DNS queries, not only the ones sent to the default DNS servers of the network interface. Reconnects the VPN'**
+  String get hijackAllDnsDesc;
+
+  /// No description provided for @directFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct Connection Fallback'**
+  String get directFallback;
+
+  /// No description provided for @directFallbackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When a direct connection to an IP has not connected after 3 seconds, also connect to its domain and use whichever connects first. Reconnects the VPN'**
+  String get directFallbackDesc;
+
   /// No description provided for @failedToCreateAllFirstLaunch.
   ///
   /// In en, this message translates to:

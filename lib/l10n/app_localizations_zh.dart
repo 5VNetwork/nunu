@@ -1311,6 +1311,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dependsOnDefaultNicDesc => '如果默认物理网卡支持IPv6，TUN网卡也支持IPv6';
 
   @override
+  String get tunRejectIpv6 => 'IPv6 快速回退';
+
+  @override
+  String get tunRejectIpv6Desc => '根据IP与源应用来匹配节点，当匹配到的节点不支持 IPv6 时，立即拒绝 IPv6 连接，使连接快速回退到 IPv4';
+
+  @override
+  String get ipv6UseDomain => 'IPv6 使用域名连接';
+
+  @override
+  String get ipv6UseDomainDesc => '当所选节点不支持 IPv6 时，使用嗅探到的域名代替 IPv6 地址进行连接';
+
+  @override
+  String get emptyAaaaWithoutIpv6 => 'IPv6 DNS 返回空结果';
+
+  @override
+  String get emptyAaaaWithoutIpv6Desc => '当根据域名路由到的节点不支持 IPv6 时，对其 IPv6（AAAA）DNS 查询返回空结果，使应用直接使用 IPv4';
+
+  @override
+  String get fakeDnsAllDomains => '所有域名使用Fake DNS';
+
+  @override
+  String get fakeDnsAllDomainsDesc => '对所有域名使用Fake DNS，而不仅是走代理的域名。切换后会重新连接';
+
+  @override
+  String get hijackAllDns => '劫持所有DNS查询';
+
+  @override
+  String get hijackAllDnsDesc => '处理所有DNS查询，而不仅是发往网卡默认DNS服务器的查询。切换后会重新连接';
+
+  @override
+  String get directFallback => '直连回退';
+
+  @override
+  String get directFallbackDesc => '直连某个IP在3秒内未成功时，同时连接其域名，使用先连接成功的那个。切换后会重新连接';
+
+  @override
   String failedToCreateAllFirstLaunch(String value) {
     return '初始化数据库失败: $value';
   }
